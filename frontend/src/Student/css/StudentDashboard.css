@@ -1,0 +1,154 @@
+/* Root styles */
+.student-dashboard {
+  display: flex;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: #f0f4f8; /* soft background */
+  color: #333;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #6cc5d6, #88e0c9); /* soft blue-green gradient */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  transition: 0.3s;
+}
+
+.sidebar-header h2 {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  flex-grow: 1;
+}
+
+.menu li {
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+  color: #fff;
+}
+
+.menu li:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.menu li.active {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+/* Logout button */
+.logout-btn {
+  margin-top: auto;
+  background: #ff7f7f; /* soft red */
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  transition: 0.3s;
+  color: white;
+}
+
+.logout-btn:hover {
+  background: #ff9999;
+}
+
+/* Main content */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top navbar */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.top-nav h3 {
+  margin: 0;
+  font-weight: 600;
+  color: #6cc5d6; /* soft blue-green header */
+}
+
+.datetime {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Page content */
+.content {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Scrollbar */
+.content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 4px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+    padding: 0.5rem;
+  }
+  .menu li {
+    justify-content: center;
+  }
+  .menu li span {
+    display: none;
+  }
+  .logout-btn {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .top-nav {
+    padding: 0.8rem 1rem;
+  }
+  .content {
+    padding: 1rem;
+  }
+}

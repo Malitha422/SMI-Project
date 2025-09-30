@@ -1,0 +1,147 @@
+/* institute-theme.css: Modern, creative, eye-friendly Bootstrap-based theme for all dashboards/pages */
+
+:root {
+  --primary: #0d6efd;
+  --secondary: #6c757d;
+  --accent: #f8f9fa;
+  --sidebar-bg: #212529;
+  --sidebar-active: #0d6efd;
+  --sidebar-hover: #343a40;
+  --header-bg: #fff;
+  --header-text: #212529;
+  --card-bg: #fff;
+  --card-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  --font-main: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: var(--accent);
+  font-family: var(--font-main);
+  color: var(--header-text);
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--sidebar-bg);
+  color: #fff;
+  min-height: 100vh;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.04);
+}
+.sidebar-header {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 1.5rem 0 1rem 0;
+  border-bottom: 1px solid var(--sidebar-hover);
+}
+.menu li {
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.menu li.active, .menu li:hover {
+  background: var(--sidebar-active);
+  color: #fff;
+}
+.logout-btn {
+  margin-top: 2rem;
+  padding: 0.75rem 1.25rem;
+  background: #dc3545;
+  color: #fff;
+  border-radius: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.logout-btn:hover {
+  background: #b02a37;
+}
+
+/* Header/Navbar */
+.top-nav, .navbar {
+  background: var(--header-bg);
+  color: var(--header-text);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: box-shadow 0.2s;
+}
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary);
+  border: none;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  transition: background 0.2s;
+}
+.btn-primary:hover {
+  background: #084298;
+}
+.btn-secondary {
+  background: var(--secondary);
+  border: none;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  transition: background 0.2s;
+}
+
+/* Table */
+.table {
+  background: var(--card-bg);
+  border-radius: 0.5rem;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.table th {
+  background: var(--accent);
+  color: var(--header-text);
+  font-weight: 600;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f2f6fc;
+}
+
+/* Misc */
+::-webkit-scrollbar {
+  width: 8px;
+  background: var(--accent);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sidebar-hover);
+  border-radius: 4px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .sidebar {
+    min-width: 100vw;
+    position: fixed;
+    z-index: 1000;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}

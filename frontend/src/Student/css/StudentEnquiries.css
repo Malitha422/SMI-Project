@@ -1,0 +1,67 @@
+.student-enquiries-container {
+  padding: 20px;
+}
+
+.create-enquiry-card {
+  border-radius: 12px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.enquiry-card {
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+
+.enquiry-card:hover {
+  transform: translateY(-5px);
+}
+
+.messages-thread {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.message {
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.message-student {
+  background-color: #e7f3ff;
+  text-align: left;
+}
+
+.message-staff {
+  background-color: #f0f0f0;
+  text-align: left;
+}
+
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.spinner {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #007bff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
