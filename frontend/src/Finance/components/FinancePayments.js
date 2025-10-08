@@ -44,11 +44,15 @@ const FinancePayments = () => {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      if (!res.ok) throw new Error(`Server error: ${res.status}`);
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`Server error: ${res.status} ${txt || ''}`.trim());
+      }
 
       const data = await res.json();
-      const allPayments = data.students.flatMap((s) =>
-        (s.payments || []).map((p) => ({ ...p, studentName: s.student.fullName }))
+      const studentsArray = Array.isArray(data.students) ? data.students : [];
+      const allPayments = studentsArray.flatMap((s) =>
+        (s.payments || []).map((p) => ({ ...p, studentName: s.student?.fullName || 'Unknown' }))
       );
       setPayments(allPayments);
       setError("");
@@ -355,7 +359,10 @@ const FinancePayments = () => {
   };
 
   const openSlipModal = (url, studentName) => {
-    setModalSlipUrl(`http://localhost:5005/${url}`);
+    console.log("Opening slip modal with URL:", url);
+    const fullUrl = `http://localhost:5005/${url}`;
+    console.log("Full URL:", fullUrl);
+    setModalSlipUrl(fullUrl);
     setModalStudentName(studentName);
     setShowModal(true);
   };

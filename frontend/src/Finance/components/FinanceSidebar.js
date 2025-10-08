@@ -92,7 +92,7 @@ const FinanceSidebar = ({ activeSection }) => {
         </div>
 
         {/* Sidebar CSS */}
-        <style jsx>{`
+        <style>{`
           .hover-section:hover {
             background: rgba(255, 255, 255, 0.15);
             transform: translateX(5px);

@@ -145,6 +145,10 @@ export const getSubmittedPaymentsByStudent = async (req, res) => {
 
 
     const grouped = payments.reduce((acc, payment) => {
+      if (!payment.student) {
+        console.warn("Orphaned submitted payment without student ref", payment._id);
+        return acc;
+      }
       const studentId = payment.student._id.toString();
       if (!acc[studentId]) {
         acc[studentId] = {
@@ -172,7 +176,7 @@ export const getSubmittedPaymentsByStudent = async (req, res) => {
 export const getAllPaymentsForFinance = async (req, res) => {
   try {
     const payments = await Payment.find({
-      status: { $in: ["submitted", "approved", "rejected"] },
+      status: { $in: ["pending", "submitted", "approved", "rejected"] },
     })
       .populate("student", "fullName email")
       .populate("module", "title price")
@@ -180,6 +184,10 @@ export const getAllPaymentsForFinance = async (req, res) => {
 
 
     const grouped = payments.reduce((acc, payment) => {
+      if (!payment.student) { // orphaned payment reference
+        console.warn("Orphaned payment without student ref", payment._id);
+        return acc; // skip
+      }
       const studentId = payment.student._id.toString();
       if (!acc[studentId]) {
         acc[studentId] = {
@@ -191,7 +199,7 @@ export const getAllPaymentsForFinance = async (req, res) => {
       return acc;
     }, {});
 
-    res.json({ students: Object.values(grouped) });
+    res.json({ students: Object.values(grouped), count: payments.length });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: err.message });

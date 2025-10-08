@@ -61,6 +61,18 @@ app.use("/uploads/lectures", express.static(path.join(__dirname, "uploads/lectur
 app.use("/uploads/submissions", express.static(path.join(__dirname, "uploads/submissions")));
 app.use("/uploads/slips", express.static(path.join(__dirname, "uploads/slips")));
 
+// Debug route to list available slip files
+app.get("/debug/slips", (req, res) => {
+  const fs = require('fs');
+  const slipsDir = path.join(__dirname, "uploads/slips");
+  try {
+    const files = fs.readdirSync(slipsDir);
+    res.json({ files, directory: slipsDir });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Error handler middleware
 app.use(errorHandler);
 

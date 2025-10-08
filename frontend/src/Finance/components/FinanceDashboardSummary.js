@@ -61,8 +61,12 @@ const FinanceDashboardSummary = () => {
       const res = await fetch(`${API_URL}/finance/all-payments`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!res.ok) throw new Error(`Payments server error: ${res.status}`);
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`Payments server error: ${res.status} ${txt || ''}`.trim());
+      }
       const data = await res.json();
+      const studentsArray = Array.isArray(data.students) ? data.students : [];
 
       let submitted = 0,
         approved = 0,
@@ -71,7 +75,7 @@ const FinanceDashboardSummary = () => {
 
       const monthlyMap = {}; // { "2025-09": { income: 0, expense: 0 } }
 
-      data.students.forEach((s) => {
+      studentsArray.forEach((s) => {
         (s.payments || []).forEach((p) => {
           if (p.status === "submitted") submitted++;
           if (p.status === "approved") {
@@ -98,7 +102,10 @@ const FinanceDashboardSummary = () => {
       const resExp = await fetch(`${EXPENSES_URL}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!resExp.ok) throw new Error(`Expenses server error: ${resExp.status}`);
+      if (!resExp.ok) {
+        const txt = await resExp.text();
+        throw new Error(`Expenses server error: ${resExp.status} ${txt || ''}`.trim());
+      }
       const expensesData = await resExp.json();
 
       let expense = 0;

@@ -28,7 +28,7 @@ const FinanceExpensesPage = () => {
       </div>
 
       {/* Mobile responsive styles */}
-      <style jsx>{`
+      <style>{`
         @media (max-width: 991.98px) {
           .flex-grow-1 {
             margin-left: 0 !important;
